@@ -1,0 +1,51 @@
+2. Create a Library Management system database using MongoDB and implement
+Execute at least 10 queries on any suitable MongoDB database that demonstrates following: Find and find
+One (specific values)
+Query criteria (Query conditionals, OR queries, $not, Conditional semantics)
+Type-specific queries (Null, Regular expression, Querying arrays), $ where queries
+
+
+use MyLibraryDB
+
+db.BookCollection.insertMany([
+ { id: 101, bookName: "The Power of Habit", writer: "Charles Duhigg", genre: "Self-Help", stock: 8, labels:
+["bestseller","habit"] },
+ { id: 102, bookName: "Sapiens", writer: "Yuval Noah Harari", genre: "History", stock: 5, labels:
+["history","popular"] },
+ { id: 103, bookName: "Introduction to Algorithms", writer: "Cormen", genre: "Programming", stock: 3, labels:
+["programming","textbook"] },
+ { id: 104, bookName: "The Lord of the Rings", writer: "J.R.R. Tolkien", genre: "Fantasy", stock: 7, labels:
+["classic","adventure"] },
+ { id: 105, bookName: "Deep Work", writer: "Cal Newport", genre: "Self-Help", stock: 4, labels:
+["productivity","career"] },
+ { id: 106, bookName: "1984", writer: "George Orwell", genre: "Dystopia", stock: 6, labels:
+["classic","political"] },
+ { id: 107, bookName: "Harry Potter and the Philosopher's Stone", writer: "J.K. Rowling", genre: "Fantasy",
+stock: 9, labels: ["magic","bestseller"] },
+ { id: 108, bookName: "The Clean Coder", writer: "Robert Martin", genre: "Programming", stock: 2, labels:
+["programming","software"] }
+])
+
+
+db.BookCollection.find()
+
+db.BookCollection.findOne({ bookName: "Sapiens" })
+
+db.BookCollection.find({ stock: { $gt: 5 } })
+
+db.BookCollection.find({
+ $or: [
+ { genre: "Programming" },
+ { genre: "Self-Help" }
+ ]
+})
+
+db.BookCollection.find({ genre: { $not: { $eq: "Fantasy" } } })
+db.BookCollection.find({ stock: { $type: "int" } })
+db.BookCollection.find({ publisher: null })
+db.BookCollection.find({ writer: { $regex: /^J/ } })
+db.BookCollection.find({ labels: "bestseller" })
+
+db.BookCollection.find({
+ $where: "this.labels && this.stock > this.labels.length"
+})

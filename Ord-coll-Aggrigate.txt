@@ -1,0 +1,55 @@
+2.Create Orders collection consisting of Orderid, custid, date, amount. Implement aggregation (sum, min,
+max, avg, count, first, last, push, addToSet) and indexing with suitable example in MongoDB.
+
+
+use ShopDB
+
+db.createCollection("Orders")
+
+db.Orders.insertMany([
+ { order_id: 101, cust_id: 1, date: new Date("2023-01-10"), amount: 500 },
+ { order_id: 102, cust_id: 2, date: new Date("2023-01-12"), amount: 700 },
+ { order_id: 103, cust_id: 1, date: new Date("2023-01-15"), amount: 300 },
+ { order_id: 104, cust_id: 3, date: new Date("2023-01-18"), amount: 400 },
+ { order_id: 105, cust_id: 2, date: new Date("2023-01-20"), amount: 200 },
+ { order_id: 106, cust_id: 1, date: new Date("2023-01-22"), amount: 600 },
+ { order_id: 107, cust_id: 3, date: new Date("2023-01-25"), amount: 350 }
+])
+
+db.Orders.createIndex({ cust_id: 1 })
+
+db.Orders.aggregate([
+ { $group: { _id: "$cust_id", total_amount: { $sum: "$amount" } } }
+])
+
+db.Orders.aggregate([
+ { $group: {
+ _id: "$cust_id",
+ min_amount: { $min: "$amount" },
+ max_amount: { $max: "$amount" }
+ }}
+])
+
+db.Orders.aggregate([
+ { $group: { _id: "$cust_id", avg_amount: { $avg: "$amount" } } }
+])
+
+db.Orders.aggregate([
+ { $group: { _id: "$cust_id", order_count: { $sum: 1 } } }
+])
+
+db.Orders.aggregate([
+ { $sort: { date: 1 } }, // sort by date ascending
+ { $group: {
+ _id: "$cust_id",
+ first_order: { $first: "$date" },
+ last_order: { $last: "$date" }
+ }}
+])
+
+db.Orders.aggregate([
+ { $group: { _id: "$cust_id", all_amounts: { $push: "$amount" } } }
+])
+db.Orders.aggregate([
+ { $group: { _id: "$cust_id", unique_amounts: { $addToSet: "$amount" } } }
+])

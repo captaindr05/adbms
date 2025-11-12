@@ -1,0 +1,36 @@
+2. Create Orders collection consisting of Orderid, custid, date, amount. Implement Map-reduce to get total
+amount of each customer and indexing.
+
+
+
+use ShopDB
+
+db.createCollection("Orders")
+
+db.Orders.insertMany([
+ { orderid: 101, custid: 1, date: new Date("2023-01-10"), amount: 500 },
+ { orderid: 102, custid: 2, date: new Date("2023-01-12"), amount: 700 },
+ { orderid: 103, custid: 1, date: new Date("2023-01-15"), amount: 300 },
+ { orderid: 104, custid: 3, date: new Date("2023-01-18"), amount: 400 },
+ { orderid: 105, custid: 2, date: new Date("2023-01-20"), amount: 200 },
+ { orderid: 106, custid: 1, date: new Date("2023-01-22"), amount: 600 },
+ { orderid: 107, custid: 3, date: new Date("2023-01-25"), amount: 350 }
+])
+
+db.Orders.createIndex({ custid: 1 })
+
+var mapFunction = function() {
+ emit(this.custid, this.amount); // key=custid, value=amount
+}
+
+var reduceFunction = function(keyCustId, amounts) {
+ return Array.sum(amounts); // sum all amounts for the customer
+}
+
+db.Orders.mapReduce(
+ mapFunction,
+ reduceFunction,
+ { out: "TotalAmountPerCustomer" } // output collection
+)
+
+db.TotalAmountPerCustomer.find()

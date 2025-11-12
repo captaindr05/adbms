@@ -1,0 +1,45 @@
+2. Create an Employee Management system database using MongoDB and implement
+Execute at least 10 queries on any suitable MongoDB database that demonstrates following: Find and find
+One (specific values)
+Query criteria (Query conditionals, OR queries, $not, Conditional semantics)
+Type-specific queries (Null, Regular expression, Querying arrays)
+
+
+use EmployeeDB
+
+db.createCollection("employ")
+
+db.employ.insertMany([
+ { emp_id: 101, name: "Vaidehi Doke", department: "IT", position: "Developer", salary: 50000, skills:
+["Python","MongoDB"], joining_date: new Date("2022-01-15") },
+ { emp_id: 102, name: "Rohit Kumar", department: "HR", position: "Manager", salary: 60000, skills:
+["Recruitment","Payroll"], joining_date: new Date("2021-05-20") },
+ { emp_id: 103, name: "Anjali Singh", department: "Finance", position: "Analyst", salary: 55000, skills:
+["Excel","Accounting"], joining_date: new Date("2020-07-10") },
+ { emp_id: 104, name: "Suresh Patil", department: "IT", position: "Tester", salary: 40000, skills:
+["Selenium","Java"], joining_date: new Date("2022-03-01") },
+ { emp_id: 105, name: "Nikhil Sharma", department: "Sales", position: "Executive", salary: 45000, skills:
+["Negotiation","CRM"], joining_date: new Date("2021-09-25") },
+ { emp_id: 106, name: "Priya Mehta", department: "IT", position: "Developer", salary: 52000, skills:
+["Python","JavaScript"], joining_date: new Date("2022-06-30") },
+ { emp_id: 107, name: "Amit Joshi", department: "Finance", position: "Manager", salary: 65000, skills:
+["Budgeting","Accounting"], joining_date: new Date("2019-11-12") },
+ { emp_id: 108, name: "Neha Gupta", department: "HR", position: "Executive", salary: 42000, skills:
+["Recruitment"], joining_date: new Date("2021-02-18") },
+ { emp_id: 109, name: "Rakesh Singh", department: "IT", position: "Tester", salary: 41000, skills:
+["Java","C#"], joining_date: new Date("2020-12-05") },
+ { emp_id: 110, name: "Simran Kaur", department: "Sales", position: "Manager", salary: 60000, skills:
+["CRM","Marketing"], joining_date: new Date("2019-08-20") }
+])
+
+
+db.employ.find()
+db.employ.findOne({ emp_id: 101 })
+db.employ.find({ salary: { $gt: 50000 } })
+db.employ.find({ $or: [{ department: "IT" }, { department: "HR" }] })
+db.employ.find({ department: { $not: { $eq: "IT" } } })
+db.employ.find({ position: null })
+db.employ.find({ name: { $regex: "^A" } })
+db.employ.find({ skills: "Python" })
+db.employ.find({ $where: "this.salary > 50000 && this.department == 'IT'" })
+db.employ.find({}, { _id: 0, name: 1, salary: 1 }).sort({ salary: -1 })

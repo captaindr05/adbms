@@ -1,0 +1,77 @@
+2. Create an Employee Management system database using MongoDB and implement
+Inserting and saving document (batch insert, insert validation)
+Removing document
+Updating document (document replacement, using modifiers, up inserts, updating multiple documents,
+returning updated documents)
+Cursors (Limit, skip, sort, advanced query options)
+
+
+use EmployeeeDB
+
+db.createCollection("employeees")
+
+db.employeees.insertOne({
+ emp_id: 101,
+ name: "Vaidehi Doke",
+ department: "IT",
+ position: "Developer",
+ salary: 50000
+})
+
+db.employeees.insertMany([
+ { emp_id: 102, name: "Rohit Kumar", department: "HR", position: "Manager", salary: 60000 },
+ { emp_id: 103, name: "Anjali Singh", department: "Finance", position: "Analyst", salary: 55000 },
+ { emp_id: 104, name: "Suresh Patil", department: "IT", position: "Tester", salary: 40000 }
+])
+
+db.createCollection("employeees", {
+ validator: {
+ $jsonSchema: {
+ bsonType: "object",
+ required: ["emp_id", "name", "department", "position", "salary"],
+ properties: {
+ emp_id: { bsonType: "int" },
+ name: { bsonType: "string" },
+ department: { bsonType: "string" },
+ position: { bsonType: "string" },
+ salary: { bsonType: "int", minimum: 0 }
+ }
+ }
+ }
+})
+
+db.employeees.deleteOne({ emp_id: 104 })
+db.employeees.deleteMany({ department: "HR" })
+db.employeees.replaceOne(
+ { emp_id: 103 },
+ { emp_id: 103, name: "Anjali Singh", department: "Finance", position: "Senior Analyst", salary: 60000 }
+)
+
+db.employeees.updateOne(
+ { emp_id: 101 },
+ { $inc: { salary: 5000 } }
+)
+
+db.employeees.updateMany(
+ { department: "IT" },
+ { $set: { department: "Technology" } }
+)
+
+db.employeees.updateOne(
+ { emp_id: 105 },
+ { $set: { name: "Nikhil Sharma", department: "Sales", position: "Executive", salary: 45000 } },
+ { upsert: true }
+)
+
+db.employeees.findOneAndUpdate(
+ { emp_id: 101 },
+ { $set: { position: "Senior Developer" } },
+ { returnDocument: "after" } // returns the document after update
+)
+
+db.employeees.find()
+db.employeees.find().limit(2)
+db.employeees.find().skip(1)
+db.employeees.find().sort({ salary: -1 })
+db.employeees.find({ salary: { $gt: 50000 } })
+db.employeees.find({}, { _id: 0, name: 1, salary: 1 })

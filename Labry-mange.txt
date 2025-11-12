@@ -1,0 +1,79 @@
+2. Create a Library Management system database using MongoDB and implement
+Inserting and saving document (batch insert, insert validation)
+Removing document
+Updating document (document replacement, using modifiers, up inserts, updating multiple documents,
+returning updated documents)
+Cursors (Limit, skip, sort, advanced query options)
+
+
+
+use LibraryDB
+
+db.createCollection("Books")
+
+db.Books.insertOne({
+ bookId: 1,
+ title: "The Alchemist",
+ author: "Paulo Coelho",
+ category: "Fiction",
+ copies: 5
+})
+
+db.Books.insertMany([
+ { bookId: 2, title: "1984", author: "George Orwell", category: "Dystopia", copies: 4 },
+ { bookId: 3, title: "Clean Code", author: "Robert Martin", category: "Programming", copies: 3 },
+ { bookId: 4, title: "Harry Potter", author: "J.K. Rowling", category: "Fantasy", copies: 6 }
+])
+
+db.createCollection("BooksValidated", {
+ validator: {
+ $jsonSchema: {
+ bsonType: "object",
+ required: ["bookId", "title", "author", "category", "copies"],
+ properties: {
+ bookId: { bsonType: "int" },
+ title: { bsonType: "string" },
+ author: { bsonType: "string" },
+ category: { bsonType: "string" },
+ copies: { bsonType: "int", minimum: 0 }
+ }
+ }
+ }
+})
+
+
+db.Books.deleteOne({ bookId: 2 }) // Delete book with bookId 2
+
+db.Books.deleteMany({ category: "Dystopia" }) // Delete all dystopia books
+
+db.Books.replaceOne(
+ { bookId: 1 },
+ { bookId: 1, title: "The Alchemist - Updated", author: "Paulo Coelho", category: "Fiction", copies: 10 }
+)
+
+db.Books.updateOne(
+ { bookId: 3 },
+ { $set: { copies: 5 }, $inc: { copies: 1 } } // $set updates, $inc increments
+)
+
+db.Books.updateOne(
+ { bookId: 10 }, // Filter
+ { $set: { title: "New Book", author: "Author X", category: "Science", copies: 2 } },
+ { upsert: true } // Insert if not exist
+)
+
+db.Books.updateMany(
+ { category: "Fantasy" },
+ { $inc: { copies: 2 } } // Add 2 copies to all fantasy books
+)
+
+db.Books.findOneAndUpdate(
+ { bookId: 1 },
+ { $set: { copies: 12 } },
+ { returnDocument: "after" } // Returns document after update
+)
+
+db.Books.find().limit(2)
+db.Books.find().skip(1)
+db.Books.find().sort({ title: 1 })
+db.Books.find({ copies: { $gt: 3 } }).sort({ copies: -1 })

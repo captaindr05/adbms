@@ -1,0 +1,74 @@
+2. Design conceptual model using Star and Snowflake schema for Online Sales System.
+STar
+
+
+db.Customer_Dim.insertMany([
+ { customerId: 1, name: "Alice", email: "alice@example.com", city: "New York", country: "USA" },
+ { customerId: 2, name: "Bob", email: "bob@example.com", city: "London", country: "UK" }
+]);
+
+
+db.Product_Dim.insertMany([
+ { productId: 101, name: "Laptop", category: "Electronics", brand: "Dell", price: 1000 },
+ { productId: 102, name: "Headphones", category: "Electronics", brand: "Sony", price: 150 }
+]);
+
+db.Time_Dim.insertMany([
+ { timeId: 1, date: "2025-11-12", month: 11, quarter: 4, year: 2025 },
+ { timeId: 2, date: "2025-11-13", month: 11, quarter: 4, year: 2025 }
+]);
+
+db.Store_Dim.insertMany([
+ { storeId: 1, name: "Store A", city: "New York", country: "USA" },
+ { storeId: 2, name: "Store B", city: "London", country: "UK" }
+]);
+
+db.Fact_Sales.insertMany([
+ { saleId: 1, customerId: 1, productId: 101, timeId: 1, storeId: 1, quantity: 2, totalAmount: 2000 },
+ { saleId: 2, customerId: 2, productId: 102, timeId: 2, storeId: 2, quantity: 1, totalAmount: 150 }
+]);
+
+Snowflake schema
+db.Country_Dim.insertMany([
+ { countryId: 1, country: "USA" },
+ { countryId: 2, country: "UK" }
+]);
+
+db.City_Dim.insertMany([
+ { cityId: 1, city: "New York", countryId: 1 },
+ { cityId: 2, city: "London", countryId: 2 }
+]);
+
+db.Customer_Dim.insertMany([
+ { customerId: 1, name: "Alice", email: "alice@example.com", cityId: 1 },
+ { customerId: 2, name: "Bob", email: "bob@example.com", cityId: 2 }
+]);
+
+db.Brand_Dim.insertMany([
+ { brandId: 1, brand: "Dell" },
+ { brandId: 2, brand: "Sony" }
+]);
+
+db.Category_Dim.insertMany([
+ { categoryId: 1, category: "Electronics" }
+]);
+
+db.Product_Dim.insertMany([
+ { productId: 101, name: "Laptop", categoryId: 1, brandId: 1, price: 1000 },
+ { productId: 102, name: "Headphones", categoryId: 1, brandId: 2, price: 150 }
+]);
+
+db.Time_Dim.insertMany([
+ { timeId: 1, date: "2025-11-12", month: 11, quarter: 4, year: 2025 },
+ { timeId: 2, date: "2025-11-13", month: 11, quarter: 4, year: 2025 }
+]);
+
+db.Store_Dim.insertMany([
+ { storeId: 1, name: "Store A", cityId: 1 },
+ { storeId: 2, name: "Store B", cityId: 2 }
+]);
+
+db.Fact_Sales.insertMany([
+ { saleId: 1, customerId: 1, productId: 101, timeId: 1, storeId: 1, quantity: 2, totalAmount: 2000 },
+ { saleId: 2, customerId: 2, productId: 102, timeId: 2, storeId: 2, quantity: 1, totalAmount: 150 }
+]);
